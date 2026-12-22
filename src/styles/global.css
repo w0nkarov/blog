@@ -10,7 +10,7 @@
   --hi: light-dark(#111214, #ebedef);
   --dim: light-dark(#686c74, #858a93);
   --line: light-dark(#d9d7d2, #25262a);
-  --accent: light-dark(#b03a3a, #e06c66);
+  --accent: light-dark(#c0262c, #e5484d);
   --code: light-dark(#efedea, #111114);
   --dotted: 1px dotted var(--dim);
 
