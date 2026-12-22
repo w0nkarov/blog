@@ -23,7 +23,7 @@ Format für CTF, Bug Bounty und Research. Inhaltsverzeichnis aus den H2/H3, Lese
 automatisch, Code-Highlighting mit Kopierknopf. `draft: true` erscheint nie im Build.
 
 ## Look
-Dunkel `#0a0a0b`, Text `#b4b9c1`, Akzent `#e06c66`; hell `#f7f6f4`, Akzent `#b03a3a`.
+Dunkel `#0a0a0b`, Text `#b4b9c1`, Akzent `#e5484d`; hell `#f7f6f4`, Akzent `#c0262c`.
 Geist Pixel für Überschriften, JetBrains Mono für Text und Code, Lora kursiv für
 Navigation und Zitate. Schriften liegen lokal, keine Anfragen an Dritte.
 Startet nach Systemeinstellung, der Schalter merkt sich die Wahl.
