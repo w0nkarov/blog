@@ -24,7 +24,6 @@ npm test         # baut die Seite nach dist/ und prüft sie
 Das gilt nur für die Seite: In einem öffentlichen Repo kann jeder auch Entwürfe lesen.
 
 Bilder neben die Markdown-Datei legen und mit `![Beschreibung](./bild.png)` einbinden.
-Die beiden `beispiel-*.md` sind erfunden und können gelöscht werden.
 
 ## Anpassen
 
