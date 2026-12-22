@@ -4,7 +4,7 @@
 Eigener Blog für Security-Writeups. Der Style ist das Wichtigste: eine Mischung aus
 s1r1us.ninja (Inhalt, Pink, Datum-Titel-Liste, gepunktete Codeblöcke) und
 skshadan.com (Rahmen, kursive Navigation links, Pixel-Schrift, Pixel-Art, hell/dunkel).
-Gewählt: Mockup-Variante A.
+Gewählt: Mockup-Variante A, Akzent später von Pink auf sanftes Rot geändert.
 
 ## Ansätze
 - **Astro (gewählt):** Markdown rein, statische Seite raus, Layout völlig frei.
@@ -23,7 +23,7 @@ Format für CTF, Bug Bounty und Research. Inhaltsverzeichnis aus den H2/H3, Lese
 automatisch, Code-Highlighting mit Kopierknopf. `draft: true` erscheint nie im Build.
 
 ## Look
-Dunkel `#0a0a0b`, Text `#b4b9c1`, Akzent `#e0557f`; hell `#f7f6f4`, Akzent `#b82a5c`.
+Dunkel `#0a0a0b`, Text `#b4b9c1`, Akzent `#e06c66`; hell `#f7f6f4`, Akzent `#b03a3a`.
 Geist Pixel für Überschriften, JetBrains Mono für Text und Code, Lora kursiv für
 Navigation und Zitate. Schriften liegen lokal, keine Anfragen an Dritte.
 Startet nach Systemeinstellung, der Schalter merkt sich die Wahl.
