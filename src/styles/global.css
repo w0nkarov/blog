@@ -10,7 +10,7 @@
   --hi: light-dark(#111214, #ebedef);
   --dim: light-dark(#686c74, #858a93);
   --line: light-dark(#d9d7d2, #25262a);
-  --accent: light-dark(#b82a5c, #e0557f);
+  --accent: light-dark(#b03a3a, #e06c66);
   --code: light-dark(#efedea, #111114);
   --dotted: 1px dotted var(--dim);
 
@@ -22,7 +22,7 @@
   --astro-code-foreground: var(--ink);
   --astro-code-background: transparent;
   --astro-code-token-comment: var(--dim);
-  --astro-code-token-keyword: light-dark(#a3265a, #e88aa8);
+  --astro-code-token-keyword: light-dark(#9c3532, #e89a92);
   --astro-code-token-string: light-dark(#1f6b50, #8fd0b5);
   --astro-code-token-string-expression: light-dark(#1f6b50, #8fd0b5);
   --astro-code-token-constant: light-dark(#8a4a12, #e3b58a);
