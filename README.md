@@ -31,7 +31,21 @@ Die beiden `beispiel-*.md` sind erfunden und können gelöscht werden.
 - **Name, Text, Links, Projekte:** `src/config.ts`
 - **Farben und Schriften:** oben in `src/styles/global.css`
 - **Banner:** `src/assets/banner.png`, Icon: `public/favicon.png`
-- **Adresse der Seite:** `site` in `astro.config.mjs` oder die Variable `SITE_URL`.
-  Liegt der Blog in einem Unterordner, zusätzlich `BASE_PATH=/blog` setzen.
+
+## Veröffentlichen
+
+Jeder Push auf `main` baut, prüft und veröffentlicht den Blog über GitHub Pages.
+
+1. Einmalig: **Settings → Pages → Source: GitHub Actions**. Bei einem privaten Repo braucht
+   GitHub Pages einen bezahlten Plan (z. B. Pro), sonst muss das Repo öffentlich sein.
+2. Eigene Domain: **Settings → Pages → Custom domain** eintragen und beim Domain-Anbieter setzen:
+   - Subdomain (`blog.example.com`): `CNAME` auf `<github-name>.github.io`
+   - Hauptdomain (`example.com`): `A` auf `185.199.108.153`, `185.199.109.153`,
+     `185.199.110.153` und `185.199.111.153`
+3. Danach unter **Actions → Blog veröffentlichen → Run workflow** einmal neu bauen und
+   **Enforce HTTPS** einschalten.
+
+Die Adresse wird automatisch aus den Einstellungen übernommen, am Code ändert sich nichts.
+Anderer Hoster: beim Bauen `SITE_URL` setzen, bei einem Unterordner zusätzlich `BASE_PATH=/blog`.
 
 Die Schriften (Geist Pixel, JetBrains Mono, Lora) liegen mit ihren Lizenzen in `src/assets/fonts/`.
