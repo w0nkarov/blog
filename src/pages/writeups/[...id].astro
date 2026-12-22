@@ -1,0 +1,64 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, readingTime, slugify } from '../../lib/format';
+import { url } from '../../lib/url';
+import { getWriteups, type Writeup } from '../../lib/writeups';
+
+export async function getStaticPaths() {
+  return (await getWriteups()).map((writeup) => ({ params: { id: writeup.id }, props: { writeup } }));
+}
+const { writeup } = Astro.props as { writeup: Writeup };
+const { title, date, category, tags, info, description } = writeup.data;
+const { Content, headings } = await render(writeup);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const labels = [...new Map([category, ...tags].map((t) => [slugify(t), t]))];
+---
+<Base title={title} description={description} section="writeups" wide article>
+  <article class="post">
+    <header>
+      <h1>{title}</h1>
+      <p>
+        <time datetime={formatDate(date)}>{formatDate(date)}</time> · {readingTime(writeup.body ?? '')} min · {labels.map(([slug, label], i) => (
+          <Fragment>{i > 0 && ', '}<a href={url(`/tags/${slug}/`)}>{label}</a></Fragment>
+        ))}
+      </p>
+      {info && <dl class="info">{Object.entries(info).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+    </header>
+    {toc.length > 1 && (
+      <nav class="toc" aria-label="contents">
+        <p>contents</p>
+        <ul>{toc.map((h) => <li class:list={{ sub: h.depth === 3 }}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </nav>
+    )}
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+
+<script>
+  // Kopfzeile mit Sprache und Kopierknopf über jedem Codeblock.
+  for (const pre of document.querySelectorAll<HTMLPreElement>('.prose pre')) {
+    const box = document.createElement('div');
+    box.className = 'code';
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    const label = document.createElement('span');
+    const lang = pre.dataset.language ?? '';
+    label.textContent = lang === 'plaintext' ? 'text' : lang;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'copy';
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ''));
+        button.textContent = 'copied';
+      } catch {
+        button.textContent = 'failed';
+      }
+      setTimeout(() => (button.textContent = 'copy'), 1500);
+    });
+    bar.append(label, button);
+    pre.replaceWith(box);
+    box.append(bar, pre);
+  }
+</script>

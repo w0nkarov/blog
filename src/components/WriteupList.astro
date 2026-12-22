@@ -1,0 +1,17 @@
+---
+import type { Writeup } from '../lib/writeups';
+import { formatDate } from '../lib/format';
+import { url } from '../lib/url';
+const { writeups } = Astro.props as { writeups: Writeup[] };
+---
+{writeups.length === 0 ? <p class="dim">nothing here yet.</p> : (
+  <ul class="list">
+    {writeups.map(({ id, data }) => (
+      <li>
+        <time datetime={formatDate(data.date)}>{formatDate(data.date)}</time>
+        <a href={url(`/writeups/${id}/`)}>{data.title}</a>
+        <span class="dim">{data.category}</span>
+      </li>
+    ))}
+  </ul>
+)}

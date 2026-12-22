@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+import { getTags } from '../../lib/writeups';
+const tags = await getTags();
+---
+<Base title="tags" section="tags">
+  <h1>tags</h1>
+  {tags.length === 0 ? <p class="dim">nothing here yet.</p> : (
+    <ul class="tags">
+      {tags.map((t) => <li><a href={url(`/tags/${t.slug}/`)}>{t.label}</a> <span class="dim">{t.writeups.length}</span></li>)}
+    </ul>
+  )}
+</Base>

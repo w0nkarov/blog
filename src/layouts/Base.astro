@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import banner from '../assets/banner.png';
+import { site } from '../config';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  section?: 'about' | 'writeups' | 'projects' | 'tags';
+  wide?: boolean;
+  article?: boolean;
+}
+const { title, description = site.description, section, wide = false, article = false } = Astro.props;
+const fullTitle = title ? `${title} · ${site.handle}` : site.handle;
+const nav = [
+  { name: 'about', href: url('/') },
+  { name: 'writeups', href: url('/writeups/') },
+  { name: 'projects', href: url('/projects/') },
+  { name: 'tags', href: url('/tags/') },
+];
+---
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title ?? site.handle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:image" content={new URL(banner.src, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href={url('/favicon.png')} />
+    <link rel="alternate" type="application/rss+xml" title={site.handle} href={url('/rss.xml')} />
+    <script is:inline>
+      // Vor dem ersten Zeichnen, damit nichts aufblitzt.
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div class="shell">
+      <nav class="nav" aria-label="main">
+        {nav.map((n) => <a href={n.href} aria-current={n.name === section ? 'page' : undefined}>{n.name}</a>)}
+      </nav>
+      <main class:list={{ wide }}><slot /></main>
+    </div>
+    <button class="theme" type="button" aria-label="switch between light and dark">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+        <path d="M6 6h6v6H6zM8 1h2v3H8zM8 14h2v3H8zM1 8h3v2H1zM14 8h3v2h-3zM3 3h2v2H3zM13 3h2v2h-2zM3 13h2v2H3zM13 13h2v2h-2z" />
+      </svg>
+    </button>
+    <script>
+      const root = document.documentElement;
+      document.querySelector('.theme')!.addEventListener('click', () => {
+        const current = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch {}
+      });
+    </script>
+  </body>
+</html>

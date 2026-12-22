@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import WriteupList from '../../components/WriteupList.astro';
+import { getTags } from '../../lib/writeups';
+export async function getStaticPaths() {
+  return (await getTags()).map((tag) => ({ params: { tag: tag.slug }, props: { tag } }));
+}
+const { tag } = Astro.props;
+---
+<Base title={tag.label} section="tags">
+  <h1>{tag.label}</h1>
+  <WriteupList writeups={tag.writeups} />
+</Base>
