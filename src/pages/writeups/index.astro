@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import WriteupList from '../../components/WriteupList.astro';
+import { url } from '../../lib/url';
+import { getWriteups } from '../../lib/writeups';
+---
+<Base title="writeups" section="writeups">
+  <h1>writeups</h1>
+  <WriteupList writeups={await getWriteups()} />
+  <p class="links"><a href={url('/rss.xml')}>rss</a></p>
+</Base>
