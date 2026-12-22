@@ -1,7 +1,7 @@
 // Alles Persönliche steht hier. Ändern, speichern, fertig.
 export const site = {
   /** Dein Name oder Handle */
-  handle: 'your handle',
+  handle: 'w0nka',
   tagline: 'i break things and write about it.',
   /** Kurzbeschreibung für Suchmaschinen und Link-Vorschauen */
   description: 'security writeups and notes.',
