@@ -49,6 +49,13 @@ test('every internal link and asset resolves', () => {
 test('nothing loads from other servers', () => {
   for (const f of pages)
     assert.doesNotMatch(read(f), /<(?:script|img|iframe)[^>]*\ssrc="(?:https?:)?\/\/|<link[^>]*rel="(?:stylesheet|preload|preconnect)"[^>]*href="(?:https?:)?\/\//, f);
-  for (const f of files.filter((f) => f.endsWith('.css')))
+  for (const f of files.filter((f) => /\.(css|html)$/.test(f)))
     assert.doesNotMatch(read(f), /url\(["']?(?:https?:)?\/\//, f);
+});
+
+test('every page carries its own styles', () => {
+  for (const f of pages) {
+    assert.match(read(f), /<style>/, f);
+    assert.doesNotMatch(read(f), /<link[^>]*rel="stylesheet"/, f);
+  }
 });
