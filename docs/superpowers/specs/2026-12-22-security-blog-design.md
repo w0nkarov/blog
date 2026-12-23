@@ -24,7 +24,7 @@ automatisch, Code-Highlighting mit Kopierknopf. `draft: true` erscheint nie im B
 
 ## Look
 Dunkel `#0a0a0b`, Text `#b4b9c1`, Akzent `#e5484d`; hell `#f7f6f4`, Akzent `#c0262c`.
-Geist Pixel für Überschriften, JetBrains Mono für Text und Code, Lora kursiv für
+Geist Pixel für Überschriften, Space Mono für Text, JetBrains Mono für Code, Lora kursiv für
 Navigation und Zitate. Schriften liegen lokal, keine Anfragen an Dritte.
 Startet nach Systemeinstellung, der Schalter merkt sich die Wahl.
 Unter 800 px wird die Navigation eine Zeile oben, das Inhaltsverzeichnis steht vor dem Text.
