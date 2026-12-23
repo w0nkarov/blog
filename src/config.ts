@@ -8,8 +8,10 @@ export const site = {
   /** Sprache der Seite: 'en' oder 'de' */
   lang: 'en',
   /** Icons unten links. Ohne href ist das Icon nur zu sehen, nicht klickbar. */
-  links: [{ icon: 'x' }, { icon: 'github' }] as { icon: 'x' | 'github'; href?: string }[],
-  // Beispiel: { icon: 'github', href: 'https://github.com/...' }
+  links: [
+    { icon: 'x', href: 'https://x.com/w0nkarov' },
+    { icon: 'github', href: 'https://github.com/w0nkarov' },
+  ] as { icon: 'x' | 'github'; href?: string }[],
   projects: [] as { name: string; description: string; href?: string }[],
   // Beispiel: projects: [{ name: 'mein-tool', description: 'was es tut', href: 'https://...' }],
 };
