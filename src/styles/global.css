@@ -1,6 +1,10 @@
 @font-face { font-family: 'Geist Pixel'; src: url('../assets/fonts/GeistPixel-Square.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'JetBrains Mono'; src: url('../assets/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
 @font-face { font-family: 'JetBrains Mono'; src: url('../assets/fonts/jetbrains-mono-latin-wght-italic.woff2') format('woff2'); font-weight: 100 800; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Space Mono'; src: url('../assets/fonts/space-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Space Mono'; src: url('../assets/fonts/space-mono-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Space Mono'; src: url('../assets/fonts/space-mono-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Space Mono'; src: url('../assets/fonts/space-mono-latin-700-italic.woff2') format('woff2'); font-weight: 700; font-style: italic; font-display: swap; }
 @font-face { font-family: 'Lora'; src: url('../assets/fonts/lora-latin-wght-italic.woff2') format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; }
 
 :root {
@@ -15,6 +19,7 @@
   --dotted: 1px dotted var(--dim);
 
   --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --text: 'Space Mono', var(--mono);
   --pixel: 'Geist Pixel', var(--mono);
   --serif: 'Lora', Georgia, serif;
 
@@ -36,7 +41,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.75 var(--mono); overflow-wrap: anywhere; font-variant-ligatures: none; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15.5px/1.75 var(--text); overflow-wrap: anywhere; font-variant-ligatures: none; }
 a { color: var(--hi); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 a:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -103,7 +108,7 @@ main.wide { max-width: 1000px; }
 .prose blockquote { margin: 28px 0; padding: 0 32px; font: italic 400 19px/1.6 var(--serif); color: var(--hi); }
 .prose img { display: block; margin: 28px auto; }
 .prose hr { margin: 40px 0; border: 0; border-top: var(--dotted); }
-.prose :not(pre) > code { padding: 1px 5px; background: var(--code); color: var(--hi); font: inherit; font-size: 0.92em; }
+.prose :not(pre) > code { padding: 1px 5px; background: var(--code); color: var(--hi); font: inherit; font-family: var(--mono); font-size: 0.95em; }
 .prose table { display: block; width: max-content; max-width: 100%; overflow-x: auto; overflow-wrap: normal; margin: 24px 0; border-collapse: collapse; font-size: 14px; }
 .prose th, .prose td { padding: 8px 24px 8px 0; border-bottom: var(--dotted); text-align: left; vertical-align: top; }
 .prose th { color: var(--dim); font-weight: 400; }

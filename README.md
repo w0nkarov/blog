@@ -47,4 +47,4 @@ Jeder Push auf `main` baut, prüft und veröffentlicht den Blog über GitHub Pag
 Die Adresse wird automatisch aus den Einstellungen übernommen, am Code ändert sich nichts.
 Anderer Hoster: beim Bauen `SITE_URL` setzen, bei einem Unterordner zusätzlich `BASE_PATH=/blog`.
 
-Die Schriften (Geist Pixel, JetBrains Mono, Lora) liegen mit ihren Lizenzen in `src/assets/fonts/`.
+Die Schriften (Geist Pixel, Space Mono, JetBrains Mono, Lora) liegen mit ihren Lizenzen in `src/assets/fonts/`.
