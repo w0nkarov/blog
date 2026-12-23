@@ -6,5 +6,7 @@ export default defineConfig({
   // Bei GitHub Pages ohne eigene Domain: BASE_PATH=/blog
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'always',
+  // CSS direkt in jede Seite: Nach einem Update verweisen zwischengespeicherte Seiten sonst auf eine gelöschte Datei.
+  build: { inlineStylesheets: 'always' },
   markdown: { shikiConfig: { theme: 'css-variables' } },
 });
