@@ -7,9 +7,9 @@ export const site = {
   description: 'security writeups and notes.',
   /** Sprache der Seite: 'en' oder 'de' */
   lang: 'en',
-  /** Leere Liste = Zeile wird ausgeblendet */
-  links: [] as { label: string; href: string }[],
-  // Beispiel: links: [{ label: 'github', href: 'https://github.com/...' }],
+  /** Icons unten links. Ohne href ist das Icon nur zu sehen, nicht klickbar. */
+  links: [{ icon: 'x' }, { icon: 'github' }] as { icon: 'x' | 'github'; href?: string }[],
+  // Beispiel: { icon: 'github', href: 'https://github.com/...' }
   projects: [] as { name: string; description: string; href?: string }[],
   // Beispiel: projects: [{ name: 'mein-tool', description: 'was es tut', href: 'https://...' }],
 };
