@@ -51,7 +51,7 @@ h3 { margin: 36px 0 12px; font-size: 18px; color: var(--hi); }
 h4 { margin: 28px 0 8px; font-size: 16px; color: var(--hi); }
 
 /* Rahmen: Navigation links, Inhalt rechts */
-.shell { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 64px; min-height: 100vh; }
+.shell { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 64px; min-height: 100vh; }
 /* Bleibt beim Scrollen oben links stehen */
 .nav { position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; justify-content: flex-start; gap: 6px; height: 100vh; height: 100dvh; padding: 56px 0 0 16px; border-right: 1px solid var(--line); font: italic 400 20px/1.3 var(--serif); }
 .nav a { display: block; padding: 6px 0; color: var(--dim); text-decoration: none; }
