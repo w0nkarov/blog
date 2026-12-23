@@ -51,12 +51,13 @@ h3 { margin: 36px 0 12px; font-size: 18px; color: var(--hi); }
 h4 { margin: 28px 0 8px; font-size: 16px; color: var(--hi); }
 
 /* Rahmen: Navigation links, Inhalt rechts */
-.shell { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 80px; min-height: 100vh; padding: 56px 24px 72px 0; }
-.nav { padding-right: 56px; border-right: 1px solid var(--line); text-align: right; font: italic 400 17px/1.4 var(--serif); }
+.shell { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 64px; min-height: 100vh; }
+/* Bleibt beim Scrollen in der vertikalen Mitte stehen */
+.nav { position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; justify-content: center; gap: 10px; height: 100vh; height: 100dvh; padding-right: 44px; border-right: 1px solid var(--line); text-align: right; font: italic 400 25px/1.3 var(--serif); }
 .nav a { display: block; padding: 6px 0; color: var(--dim); text-decoration: none; }
 .nav a:hover, .nav a[aria-current] { color: var(--hi); }
-main { max-width: 720px; }
-main.wide { max-width: 976px; }
+main { width: 100%; max-width: 744px; padding: 56px 24px 72px 0; }
+main.wide { max-width: 1000px; }
 
 .theme { position: fixed; right: 20px; bottom: 20px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: var(--bg); color: var(--ink); border: 1px solid var(--line); cursor: pointer; }
 .theme:hover { color: var(--accent); }
@@ -120,7 +121,8 @@ main.wide { max-width: 976px; }
 }
 @media (max-width: 800px) {
   .shell { display: block; padding: 20px 20px 88px; }
-  .nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-bottom: 36px; padding: 0 0 8px; border: 0; border-bottom: 1px solid var(--line); text-align: left; }
+  .nav { position: static; flex-flow: row wrap; justify-content: flex-start; gap: 0 22px; height: auto; margin-bottom: 36px; padding: 0 0 8px; border: 0; border-bottom: 1px solid var(--line); text-align: left; font-size: 20px; }
+  main, main.wide { max-width: none; padding: 0; }
   .nav a { padding: 10px 0; }
   .prose blockquote { padding: 0 16px; }
 }
