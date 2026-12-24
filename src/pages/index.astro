@@ -1,14 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import WriteupList from '../components/WriteupList.astro';
-import banner from '../assets/banner.png';
+import Banner from '../components/Banner.astro';
 import { site } from '../config';
 import { getWriteups } from '../lib/writeups';
 const writeups = await getWriteups();
 ---
 <Base section="about">
   <h1 class="hello">hey, i am {site.handle}</h1>
-  <img class="banner" src={banner.src} width={banner.width} height={banner.height} alt="pixel art: someone at an old monitor on a rooftop at sunset, a cat nearby" />
+  <Banner />
   <p class="tagline">{site.tagline}</p>
   <h2>writings</h2>
   <WriteupList writeups={writeups.slice(0, 15)} />

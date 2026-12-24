@@ -1,0 +1,45 @@
+---
+import banner from '../assets/banner.png';
+
+// Durchsichtige Ebenen im Pixelraster des Banners (176 × 84), das Bild selbst bleibt unverändert.
+const layers = ['stars-1', 'stars-2', 'stars-3', 'windows-1', 'windows-2', 'windows-3', 'beacon', 'hand', 'line', 'cursor', 'tail', 'blink'];
+---
+<div class="scene">
+  <img class="banner" src={banner.src} width={banner.width} height={banner.height} alt="pixel art: someone at an old monitor on a rooftop at sunset, a cat nearby" />
+  {layers.map((l) => <i class={l} aria-hidden="true" />)}
+</div>
+
+<style>
+  .scene { position: relative; }
+  i { display: none; position: absolute; inset: 0; opacity: 0; background-size: 100% 100%; image-rendering: pixelated; pointer-events: none; }
+
+  .stars-1 { background-image: url('../assets/banner/stars-1.png'); animation: twinkle 5s ease-in-out infinite; }
+  .stars-2 { background-image: url('../assets/banner/stars-2.png'); animation: twinkle 7s ease-in-out -3s infinite; }
+  .stars-3 { background-image: url('../assets/banner/stars-3.png'); animation: twinkle 9s ease-in-out -5s infinite; }
+  .windows-1 { background-image: url('../assets/banner/windows-1.png'); animation: switch 19s step-end -8s infinite; }
+  .windows-2 { background-image: url('../assets/banner/windows-2.png'); animation: switch 27s step-end -14s infinite; }
+  .windows-3 { background-image: url('../assets/banner/windows-3.png'); animation: switch 35s step-end infinite; }
+  .beacon { background-image: url('../assets/banner/beacon.png'); animation: beacon 3s ease-in-out infinite; }
+  .cursor { background-image: url('../assets/banner/cursor.png'); animation: cursor 1.2s step-end infinite; }
+  .tail { background-image: url('../assets/banner/tail.png'); animation: tail 11s step-end infinite; }
+  .blink { background-image: url('../assets/banner/blink.png'); animation: blink 7s step-end infinite; }
+  /* Die letzte Zeile verschwindet und wird neu getippt, die Hand bewegt sich dazu. */
+  .line { background-image: url('../assets/banner/line.png'); opacity: 1; clip-path: inset(0 0 0 52.273%); animation: type 14s infinite; }
+  .hand { background-image: url('../assets/banner/hand.png'); animation: hand 14s step-end infinite; }
+
+  @media (prefers-reduced-motion: no-preference) { i { display: block; } }
+
+  @keyframes twinkle { 0%, 60%, 100% { opacity: 0; } 80% { opacity: 0.85; } }
+  @keyframes switch { 0%, 100% { opacity: 0; } 45% { opacity: 1; } }
+  @keyframes beacon { 0%, 40%, 100% { opacity: 0; } 70% { opacity: 0.8; } }
+  @keyframes cursor { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+  @keyframes tail { 0%, 78%, 86%, 100% { opacity: 0; } 74%, 82% { opacity: 1; } }
+  @keyframes blink { 0%, 62%, 66%, 100% { opacity: 0; } 60%, 64% { opacity: 1; } }
+  @keyframes type {
+    0% { clip-path: inset(0 0 0 52.273%); animation-timing-function: step-end; }
+    40% { clip-path: inset(0 0 0 47.159%); animation-timing-function: step-end; }
+    46% { clip-path: inset(0 0 0 47.159%); animation-timing-function: steps(9, end); }
+    60%, 100% { clip-path: inset(0 0 0 52.273%); }
+  }
+  @keyframes hand { 0%, 48%, 52%, 56%, 60%, 100% { opacity: 0; } 46%, 50%, 54%, 58% { opacity: 1; } }
+</style>
