@@ -7,6 +7,10 @@ tags: [beispiel-tag]
 info:
   Ziel: Name
   Schwere: hoch
+# Optional: Pixel-Bild aus src/assets/covers
+# cover:
+#   src: ../../assets/covers/redirect.png
+#   alt: "Was auf dem Bild zu sehen ist"
 draft: true
 ---
 

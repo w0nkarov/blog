@@ -53,6 +53,14 @@ test('nothing loads from other servers', () => {
     assert.doesNotMatch(read(f), /url\(["']?(?:https?:)?\/\//, f);
 });
 
+test('every link preview image exists', () => {
+  for (const f of pages) {
+    const image = read(f).match(/property="og:image" content="([^"]+)"/)![1];
+    const path = decodeURI(new URL(image).pathname);
+    assert.ok(path.startsWith(base + '/') && existsSync(join(dist, path.slice(base.length + 1))), `${image} in ${f}`);
+  }
+});
+
 test('every page carries its own styles', () => {
   for (const f of pages) {
     assert.match(read(f), /<style>/, f);

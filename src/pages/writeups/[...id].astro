@@ -9,12 +9,12 @@ export async function getStaticPaths() {
   return (await getWriteups()).map((writeup) => ({ params: { id: writeup.id }, props: { writeup } }));
 }
 const { writeup } = Astro.props as { writeup: Writeup };
-const { title, date, category, tags, info, description } = writeup.data;
+const { title, date, category, tags, info, description, cover } = writeup.data;
 const { Content, headings } = await render(writeup);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const labels = [...new Map([category, ...tags].map((t) => [slugify(t), t]))];
 ---
-<Base title={title} description={description} section="writeups" wide article>
+<Base title={title} description={description} section="writeups" wide article image={cover?.src}>
   <article class="post">
     <header>
       <h1>{title}</h1>
@@ -23,6 +23,7 @@ const labels = [...new Map([category, ...tags].map((t) => [slugify(t), t]))];
           <Fragment>{i > 0 && ', '}<a href={url(`/tags/${slug}/`)}>{label}</a></Fragment>
         ))}
       </p>
+      {cover && <img class="banner" src={cover.src.src} width={cover.src.width} height={cover.src.height} alt={cover.alt} />}
       {info && <dl class="info">{Object.entries(info).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
     </header>
     {toc.length > 1 && (

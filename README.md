@@ -19,6 +19,7 @@ npm test         # baut die Seite nach dist/ und prüft sie
 | `description` | nein | Satz für Link-Vorschauen und RSS |
 | `tags` | nein | Liste, z. B. `[ssrf, python]` |
 | `info` | nein | Infozeile mit frei benannten Feldern, z. B. `Schwere: hoch`, `CVE: ...`, `Event: ...` |
+| `cover` | nein | Pixel-Bild über dem Beitrag und in Link-Vorschauen: `src` (z. B. `../../assets/covers/redirect.png`) und `alt` |
 | `draft` | nein | `true` = erscheint nirgends auf der Seite |
 
 Das gilt nur für die Seite: In einem öffentlichen Repo kann jeder auch Entwürfe lesen.
