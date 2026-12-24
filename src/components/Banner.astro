@@ -1,16 +1,42 @@
 ---
-import banner from '../assets/banner.png';
+import night from '../assets/banner.png';
+import day from '../assets/banner-day.png';
 
 // Durchsichtige Ebenen im Pixelraster des Banners (176 × 84), das Bild selbst bleibt unverändert.
-const layers = ['stars-1', 'stars-2', 'stars-3', 'windows-1', 'windows-2', 'windows-3', 'beacon', 'hand', 'line', 'cursor', 'tail', 'blink'];
+const scenes = [
+  {
+    name: 'night',
+    image: night,
+    alt: 'pixel art: someone at an old monitor on a rooftop at sunset, a cat nearby',
+    layers: ['stars-1', 'stars-2', 'stars-3', 'windows-1', 'windows-2', 'windows-3', 'beacon', 'hand', 'line', 'cursor', 'tail', 'blink'],
+  },
+  {
+    name: 'day',
+    image: day,
+    alt: 'pixel art: someone at an old monitor on a rooftop on a sunny day, a cat nearby',
+    layers: ['clouds', 'birds-1', 'birds-2', 'glint-1', 'glint-2', 'beacon', 'hand', 'line', 'cursor', 'tail', 'blink'],
+  },
+];
 ---
-<div class="scene">
-  <img class="banner" src={banner.src} width={banner.width} height={banner.height} alt="pixel art: someone at an old monitor on a rooftop at sunset, a cat nearby" />
-  {layers.map((l) => <i class={l} aria-hidden="true" />)}
-</div>
+{scenes.map(({ name, image, alt, layers }) => (
+  <div class:list={['scene', name]}>
+    <img class="banner" src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" />
+    {layers.map((l) => <i class={l} aria-hidden="true" />)}
+  </div>
+))}
 
 <style>
-  .scene { position: relative; }
+  .scene { position: relative; overflow: hidden; }
+
+  /* Hell zeigt den Tag, dunkel den Abend. Das versteckte Bild wird nicht geladen. */
+  .day { display: none; }
+  :global(:root[data-theme='light']) .day { display: block; }
+  :global(:root[data-theme='light']) .night { display: none; }
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme='dark'])) .day { display: block; }
+    :global(:root:not([data-theme='dark'])) .night { display: none; }
+  }
+
   i { display: none; position: absolute; inset: 0; opacity: 0; background-size: 100% 100%; image-rendering: pixelated; pointer-events: none; }
 
   .stars-1 { background-image: url('../assets/banner/stars-1.png'); animation: twinkle 5s ease-in-out infinite; }
@@ -27,7 +53,20 @@ const layers = ['stars-1', 'stars-2', 'stars-3', 'windows-1', 'windows-2', 'wind
   .line { background-image: url('../assets/banner/line.png'); opacity: 1; clip-path: inset(0 0 0 52.273%); animation: type 14s infinite; }
   .hand { background-image: url('../assets/banner/hand.png'); animation: hand 14s step-end infinite; }
 
-  @media (prefers-reduced-motion: no-preference) { i { display: block; } }
+  .day .beacon { background-image: url('../assets/banner/day-beacon.png'); }
+  .day .hand { background-image: url('../assets/banner/day-hand.png'); }
+  .day .tail { background-image: url('../assets/banner/day-tail.png'); }
+  .glint-1 { background-image: url('../assets/banner/day-glint-1.png'); animation: glint 9s ease-in-out infinite; }
+  .glint-2 { background-image: url('../assets/banner/day-glint-2.png'); animation: glint 13s ease-in-out -4s infinite; }
+  .birds-1 { background-image: url('../assets/banner/day-birds-1.png'); animation: fly 40s infinite, flap 0.8s step-end infinite; }
+  .birds-2 { background-image: url('../assets/banner/day-birds-2.png'); animation: fly 40s infinite, flap 0.8s step-end -0.4s infinite; }
+  /* Doppelt so breit, damit die Wolken ohne Sprung durchlaufen. Ohne Bewegung stehen sie still. */
+  .clouds { display: block; right: -100%; opacity: 1; background: url('../assets/banner/day-clouds.png') 0 0 / 50% 100%; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    i { display: block; }
+    .clouds { animation: drift 240s steps(176) infinite; }
+  }
 
   @keyframes twinkle { 0%, 60%, 100% { opacity: 0; } 80% { opacity: 0.85; } }
   @keyframes switch { 0%, 100% { opacity: 0; } 45% { opacity: 1; } }
@@ -40,6 +79,13 @@ const layers = ['stars-1', 'stars-2', 'stars-3', 'windows-1', 'windows-2', 'wind
     40% { clip-path: inset(0 0 0 47.159%); animation-timing-function: step-end; }
     46% { clip-path: inset(0 0 0 47.159%); animation-timing-function: steps(9, end); }
     60%, 100% { clip-path: inset(0 0 0 52.273%); }
+  }
+  @keyframes glint { 0%, 80%, 100% { opacity: 0; } 90% { opacity: 1; } }
+  @keyframes drift { to { transform: translateX(-50%); } }
+  @keyframes flap { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes fly {
+    0%, 10% { transform: translateX(-11.364%); animation-timing-function: steps(196); }
+    70%, 100% { transform: translateX(100%); }
   }
   @keyframes hand { 0%, 48%, 52%, 56%, 60%, 100% { opacity: 0; } 46%, 50%, 54%, 58% { opacity: 1; } }
 </style>
