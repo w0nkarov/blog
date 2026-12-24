@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import Lost from '../components/Lost.astro';
 import { url } from '../lib/url';
 ---
 <Base title="404">
-  <h1>404</h1>
-  <p>nothing to exploit here. <a href={url('/')}>back home</a>.</p>
+  <h1>nothing here but the cat</h1>
+  <Lost />
+  <p>this page does not exist, or it moved. <a href={url('/')}>back home</a></p>
 </Base>

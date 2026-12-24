@@ -1,0 +1,96 @@
+---
+import type { ImageMetadata } from 'astro';
+
+/** Pixel-Szene mit einer Version für den Tag und einer für den Abend. */
+interface Version {
+  image: ImageMetadata;
+  alt: string;
+  /** Name der Animation (siehe unten) und Datei in src/assets, ohne .png */
+  layers: Record<string, string>;
+}
+interface Props { night: Version; day: Version }
+const { night, day } = Astro.props;
+
+// Durchsichtige Ebenen im Pixelraster des Bildes (176 × 84). Sie sind winzig und stehen direkt in der Seite.
+const files = import.meta.glob<string>('../assets/{banner,lost}/*.png', { eager: true, query: '?inline', import: 'default' });
+const file = (name: string) => {
+  const src = files[`../assets/${name}.png`];
+  if (!src) throw new Error(`Ebene fehlt: src/assets/${name}.png`);
+  return src;
+};
+---
+{Object.entries({ night, day }).map(([name, { image, alt, layers }]) => (
+  <div class:list={['scene', name]}>
+    <img class="banner" src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" />
+    {Object.entries(layers).map(([layer, name]) => <i class={layer} style={`background-image:url(${file(name)})`} aria-hidden="true" />)}
+  </div>
+))}
+
+<style>
+  .scene { position: relative; overflow: hidden; }
+
+  /* Hell zeigt den Tag, dunkel den Abend. Das versteckte Bild wird nicht geladen. */
+  .day { display: none; }
+  :global(:root[data-theme='light']) .day { display: block; }
+  :global(:root[data-theme='light']) .night { display: none; }
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme='dark'])) .day { display: block; }
+    :global(:root:not([data-theme='dark'])) .night { display: none; }
+  }
+
+  i { display: none; position: absolute; inset: 0; opacity: 0; background-size: 100% 100%; image-rendering: pixelated; pointer-events: none; }
+
+  .stars-1 { animation: twinkle 5s ease-in-out infinite; }
+  .stars-2 { animation: twinkle 7s ease-in-out -3s infinite; }
+  .stars-3 { animation: twinkle 9s ease-in-out -5s infinite; }
+  .windows-1 { animation: switch 19s step-end -8s infinite; }
+  .windows-2 { animation: switch 27s step-end -14s infinite; }
+  .windows-3 { animation: switch 35s step-end infinite; }
+  .beacon { animation: beacon 3s ease-in-out infinite; }
+  .cursor { animation: cursor 1.2s step-end infinite; }
+  .tail { animation: tail 11s step-end infinite; }
+  .blink { animation: blink 7s step-end infinite; }
+  /* Katze auf der 404-Seite: Sie sitzt vor den Wolken, die Schwanzspitze wechselt zwischen zwei Stellungen. */
+  .cat, .tip-1 { display: block; opacity: 1; }
+  .tip-2 { animation: tail 11s step-end infinite; }
+  .flicker { animation: flicker 8s step-end infinite; }
+  /* Die letzte Zeile verschwindet und wird neu getippt, die Hand bewegt sich dazu. */
+  .line { opacity: 1; clip-path: inset(0 0 0 52.273%); animation: type 14s infinite; }
+  .hand { animation: hand 14s step-end infinite; }
+
+  .glint-1 { animation: glint 9s ease-in-out infinite; }
+  .glint-2 { animation: glint 13s ease-in-out -4s infinite; }
+  .birds-1 { animation: fly 40s infinite, flap 0.8s step-end infinite; }
+  .birds-2 { animation: fly 40s infinite, flap 0.8s step-end -0.4s infinite; }
+  /* Doppelt so breit, damit die Wolken ohne Sprung durchlaufen. Ohne Bewegung stehen sie still. */
+  .clouds { display: block; right: -100%; opacity: 1; background-size: 50% 100%; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    i { display: block; }
+    .tip-1 { animation: tail-rest 11s step-end infinite; }
+    .clouds { animation: drift 240s steps(176) infinite; }
+  }
+
+  @keyframes twinkle { 0%, 60%, 100% { opacity: 0; } 80% { opacity: 0.85; } }
+  @keyframes switch { 0%, 100% { opacity: 0; } 45% { opacity: 1; } }
+  @keyframes beacon { 0%, 40%, 100% { opacity: 0; } 70% { opacity: 0.8; } }
+  @keyframes cursor { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+  @keyframes tail { 0%, 78%, 86%, 100% { opacity: 0; } 74%, 82% { opacity: 1; } }
+  @keyframes tail-rest { 0%, 78%, 86%, 100% { opacity: 1; } 74%, 82% { opacity: 0; } }
+  @keyframes flicker { 0%, 63%, 67%, 82%, 100% { opacity: 0; } 61%, 65%, 74% { opacity: 1; } }
+  @keyframes blink { 0%, 62%, 66%, 100% { opacity: 0; } 60%, 64% { opacity: 1; } }
+  @keyframes type {
+    0% { clip-path: inset(0 0 0 52.273%); animation-timing-function: step-end; }
+    40% { clip-path: inset(0 0 0 47.159%); animation-timing-function: step-end; }
+    46% { clip-path: inset(0 0 0 47.159%); animation-timing-function: steps(9, end); }
+    60%, 100% { clip-path: inset(0 0 0 52.273%); }
+  }
+  @keyframes glint { 0%, 80%, 100% { opacity: 0; } 90% { opacity: 1; } }
+  @keyframes drift { to { transform: translateX(-50%); } }
+  @keyframes flap { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes fly {
+    0%, 10% { transform: translateX(-11.364%); animation-timing-function: steps(196); }
+    70%, 100% { transform: translateX(100%); }
+  }
+  @keyframes hand { 0%, 48%, 52%, 56%, 60%, 100% { opacity: 0; } 46%, 50%, 54%, 58% { opacity: 1; } }
+</style>

@@ -1,0 +1,37 @@
+---
+import Scene from './Scene.astro';
+import night from '../assets/lost-night.png';
+import day from '../assets/lost-day.png';
+---
+<Scene
+  night={{
+    image: night,
+    alt: 'pixel art: a cat alone on a glowing 404 sign at sunset',
+    layers: {
+      'stars-1': 'lost/stars-1',
+      'stars-2': 'lost/stars-2',
+      'stars-3': 'lost/stars-3',
+      'windows-1': 'lost/windows-1',
+      'windows-2': 'lost/windows-2',
+      'windows-3': 'lost/windows-3',
+      flicker: 'lost/flicker',
+      cat: 'lost/night-cat',
+      'tip-1': 'lost/tip-1',
+      'tip-2': 'lost/tip-2',
+      blink: 'lost/blink',
+    },
+  }}
+  day={{
+    image: day,
+    alt: 'pixel art: a cat alone on a 404 sign on a sunny day',
+    layers: {
+      clouds: 'banner/day-clouds',
+      'birds-1': 'banner/day-birds-1',
+      'birds-2': 'banner/day-birds-2',
+      cat: 'lost/day-cat',
+      'tip-1': 'lost/tip-1',
+      'tip-2': 'lost/tip-2',
+      blink: 'lost/blink',
+    },
+  }}
+/>
