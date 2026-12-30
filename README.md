@@ -17,7 +17,6 @@ npm test         # baut die Seite nach dist/ und prüft sie
 | --- | --- | --- |
 | `title`, `date`, `category` | ja | Titel, Datum (`2026-12-22`), Kategorie wie `web`, `pwn`, `hardware` |
 | `description` | nein | Satz für Link-Vorschauen und RSS |
-| `tags` | nein | Liste, z. B. `[ssrf, python]` |
 | `info` | nein | Infozeile mit frei benannten Feldern, z. B. `Schwere: hoch`, `CVE: ...`, `Event: ...` |
 | `cover` | nein | Pixel-Bild über dem Beitrag und in Link-Vorschauen: `src` (z. B. `../../assets/covers/redirect.png`) und `alt` |
 | `draft` | nein | `true` = erscheint nirgends auf der Seite |
@@ -28,7 +27,7 @@ Bilder neben die Markdown-Datei legen und mit `![Beschreibung](./bild.png)` einb
 
 ## Anpassen
 
-- **Name, Text, Links, Projekte:** `src/config.ts`
+- **Name, Text, Links, Projekte, CVEs:** `src/config.ts`
 - **Farben und Schriften:** oben in `src/styles/global.css`
 - **Banner:** `src/assets/banner.png`, Icon: `public/icon.png`
 

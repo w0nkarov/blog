@@ -3,7 +3,6 @@ title: "Competence isn't coverage"
 date: 2026-05-25
 category: recon
 description: "A company that was good at security and leaked anyway, through the places no team was looking after."
-tags: [osint, attack-surface]
 cover:
   src: ../../assets/covers/open-door.png
   alt: "pixel art: an unlocked door stands ajar, a cat sits in the light"

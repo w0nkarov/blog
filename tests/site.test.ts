@@ -21,7 +21,7 @@ const writeups = readdirSync(posts).filter((f) => f.endsWith('.md')).map((f) => 
 });
 
 test('fixed pages exist', () => {
-  for (const f of ['index.html', 'writeups/index.html', 'projects/index.html', 'tags/index.html', '404.html', 'rss.xml'])
+  for (const f of ['index.html', 'writeups/index.html', 'projects/index.html', 'cves/index.html', '404.html', 'rss.xml'])
     assert.ok(files.includes(f), f);
 });
 

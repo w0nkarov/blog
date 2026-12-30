@@ -9,7 +9,7 @@ import { url } from '../lib/url';
 interface Props {
   title?: string;
   description?: string;
-  section?: 'about' | 'writeups' | 'projects' | 'tags';
+  section?: 'about' | 'writeups' | 'projects' | 'cves';
   wide?: boolean;
   article?: boolean;
   /** Bild für Link-Vorschauen, sonst das Banner */
@@ -21,7 +21,7 @@ const nav = [
   { name: 'about', href: url('/') },
   { name: 'writeups', href: url('/writeups/') },
   { name: 'projects', href: url('/projects/') },
-  { name: 'tags', href: url('/tags/') },
+  { name: 'cves', href: url('/cves/') },
 ];
 ---
 <!doctype html>
