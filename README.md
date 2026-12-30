@@ -30,7 +30,7 @@ Bilder neben die Markdown-Datei legen und mit `![Beschreibung](./bild.png)` einb
 
 - **Name, Text, Links, Projekte:** `src/config.ts`
 - **Farben und Schriften:** oben in `src/styles/global.css`
-- **Banner:** `src/assets/banner.png`, Icon: `public/favicon.png`
+- **Banner:** `src/assets/banner.png`, Icon: `public/icon.png`
 
 ## Veröffentlichen
 

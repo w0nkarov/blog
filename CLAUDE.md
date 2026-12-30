@@ -1,6 +1,6 @@
 # Blog von w0nka
 
-Security-Writeups mit Astro, live auf https://w0nkarov.github.io/blog/. Aufbau und Felder: README.md.
+Security-Writeups mit Astro, live auf https://w0nkarov.xyz. Aufbau und Felder: README.md.
 
 ## Neue Beiträge
 Beiträge entstehen im Chat, es gibt bewusst kein Dashboard oder CMS.
