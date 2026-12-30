@@ -9,7 +9,6 @@ const writeups = defineCollection({
     date: z.coerce.date(),
     category: z.string(),
     description: z.string().optional(),
-    tags: z.array(z.string()).default([]),
     info: z.record(z.string(), z.coerce.string()).optional(),
     /** Pixel-Bild über dem Beitrag, erscheint auch in Link-Vorschauen */
     cover: z.object({ src: image(), alt: z.string() }).optional(),

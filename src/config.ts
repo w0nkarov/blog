@@ -14,4 +14,7 @@ export const site = {
   ] as { icon: 'x' | 'github'; href?: string }[],
   projects: [] as { name: string; description: string; href?: string }[],
   // Beispiel: projects: [{ name: 'mein-tool', description: 'was es tut', href: 'https://...' }],
+  /** Eigene CVEs, neueste zuerst. href kann auf das Writeup oder den offiziellen Eintrag zeigen. */
+  cves: [] as { id: string; description: string; href?: string }[],
+  // Beispiel: cves: [{ id: 'CVE-JJJJ-NNNNN', description: 'Produkt: was kaputt war', href: 'https://...' }],
 };

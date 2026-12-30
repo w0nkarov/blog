@@ -1,27 +1,23 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { formatDate, readingTime, slugify } from '../../lib/format';
-import { url } from '../../lib/url';
+import { formatDate, readingTime } from '../../lib/format';
 import { getWriteups, type Writeup } from '../../lib/writeups';
 
 export async function getStaticPaths() {
   return (await getWriteups()).map((writeup) => ({ params: { id: writeup.id }, props: { writeup } }));
 }
 const { writeup } = Astro.props as { writeup: Writeup };
-const { title, date, category, tags, info, description, cover } = writeup.data;
+const { title, date, category, info, description, cover } = writeup.data;
 const { Content, headings } = await render(writeup);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
-const labels = [...new Map([category, ...tags].map((t) => [slugify(t), t]))];
 ---
 <Base title={title} description={description} section="writeups" wide article image={cover?.src}>
   <article class="post">
     <header>
       <h1>{title}</h1>
       <p>
-        <time datetime={formatDate(date)}>{formatDate(date)}</time> · {readingTime(writeup.body ?? '')} min · {labels.map(([slug, label], i) => (
-          <Fragment>{i > 0 && ', '}<a href={url(`/tags/${slug}/`)}>{label}</a></Fragment>
-        ))}
+        <time datetime={formatDate(date)}>{formatDate(date)}</time> · {readingTime(writeup.body ?? '')} min · {category}
       </p>
       {cover && <img class="banner" src={cover.src.src} width={cover.src.width} height={cover.src.height} alt={cover.alt} />}
       {info && <dl class="info">{Object.entries(info).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}

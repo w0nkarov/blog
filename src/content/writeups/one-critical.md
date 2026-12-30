@@ -3,7 +3,6 @@ title: "One critical, and two that only look like it"
 date: 2026-03-21
 category: recon
 description: "What a listed manufacturer gives away in DNS and response headers, and how to tell a real critical from one that only looks the part."
-tags: [osint, email-security, exchange, wordpress]
 cover:
   src: ../../assets/covers/server-room.png
   alt: "pixel art: a server room, one rack glows red, a cat on top"
